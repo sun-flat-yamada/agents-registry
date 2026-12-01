@@ -16,7 +16,7 @@
 # ==============================================================================
 
 version: 1
-last_reviewed: 2026-10-28
+last_reviewed: 2026-12-01
 
 slots:
   # ---------------------------------------------------------------- left side --
@@ -179,6 +179,13 @@ slots:
     candidates:
       - path: anthropics/claude-plugins-official plugins/pr-review-toolkit
         note: 観点は広いが指摘が多くなりやすい。一部エージェント（pr-test-analyzer 等）は他の枠で採用済み
+      - path: Claude Code built-in /code-review
+        note: >-
+          Claude Code 本体の組み込み。2.1.328〜2.1.333 で、既定ブランチとの差分全体を
+          見る、バグと CLAUDE.md 違反に絞る、指摘を Important / Pre-existing / Nit に
+          分ける、ルートの REVIEW.md に従う、と強化された。Claude Code 専用で
+          GitHub Copilot CLI では使えず、本体の更新で振る舞いが変わり固定できないため、
+          両方で動く公式 code-review コマンド（vendored）を引き続き採用する
 
   - id: X2-security
     phase: 横断：セキュリティ
@@ -191,19 +198,28 @@ slots:
       upstream:
         repo: anthropics/claude-plugins-official
         path: plugins/claude-security
-        commit: f8c5e7a1dcb71b10cb74586224b5401f3de5db28
-        license: Apache-2.0
+        commit: 0fbfda5a91f4adc311daca25acc99132f40f0b6e
+        version: 0.13.1
+        license: proprietary (Anthropic; plugins/claude-security/LICENSE, install-and-use only, not redistributable)
       install: /plugin install claude-security@claude-plugins-official
       clients: [claude-code]
       reason: >-
         脅威モデル作成・探索・全指摘の独立検証・パッチ提案まで行い、SARIF も出せる。
-        スクリプトとワークフローを含む大きなプラグインで、取り込むと追従が難しいため
-        公式マーケットプレイスから入れる形にした。旧 reviewer-security（21 行の
-        チェックリスト型）は退避。Claude Code のワークフロー機能を使うため
-        GitHub Copilot CLI では動かない（Claude Code で実行する）。
+        v0.13 で、攻撃対象面の分析（attack-surface-analysis：認証前に届く範囲・
+        設定の組み合わせを 3 段階で監査）、PR を GitHub Action でレビューする
+        ci-review、シェルから動かす `claude-security` コマンドが加わった。
+        スクリプトとワークフローを含む大きなプラグインで、取り込むと追従が難しく、
+        ライセンスも Anthropic 独自（再配布不可）のため、公式マーケットプレイスから
+        入れる形にした。旧 reviewer-security（21 行のチェックリスト型）は退避。
+        Claude Code のワークフロー機能を使うため GitHub Copilot CLI では動かない
+        （Claude Code で実行する）。
     candidates:
       - path: anthropics/claude-plugins-official plugins/security-guidance
-        note: 編集時のフックで警告する常駐型。X2 の入口とは役割が違うため候補に留める
+        note: >-
+          常駐型（Apache-2.0、v2.0.21）。編集時のパターン警告、ターン終了時の LLM 差分
+          レビュー、git commit 時のエージェント型レビューの 3 層。毎回のフックで
+          API を呼ぶ常時監視で、X2 の入口（必要なときに走らせる深い監査）とは役割が
+          違うため候補に留める
 
 # ------------------------------------------------------------------------------
 # Not a V-model slot: tooling that maintains this registry itself.
@@ -235,19 +251,19 @@ upstream_sources:
   - repo: anthropics/claude-plugins-official
     role: primary
     watch: [plugins/]
-    reviewed_commit: f8c5e7a1dcb71b10cb74586224b5401f3de5db28
+    reviewed_commit: 0fbfda5a91f4adc311daca25acc99132f40f0b6e
   - repo: anthropics/skills
     role: primary
     watch: [skills/]
-    reviewed_commit: ca45fc496a3436251f191354091d557da31c15b5
+    reviewed_commit: e4bb5d960d87126ff3b3a8af1a104b7db67560ba
   - repo: anthropics/claude-code
     role: primary
     watch: [CHANGELOG.md]
-    reviewed_commit: null
+    reviewed_commit: b3b8f8301ce4e7031c189d95ec774c104c95791b
   - repo: worldflowai/everything-claude-code
     role: ideas-only
     watch: [agents/, skills/, commands/, rules/]
-    reviewed_commit: null
+    reviewed_commit: 432485ba6b92c14fb357276a98957f348bcff9ee
 
 vendored:
   - local: commands/code-review.md
