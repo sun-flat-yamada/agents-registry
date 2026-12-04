@@ -37,20 +37,27 @@ V1〜V8 のスキルは Copilot ハーネスでもそのまま動く見込みで
 | 12 | — | X2 `claude-security` | 変わる | 元から Claude Code 専用です。加えて、組織が Copilot の管理設定（`temporaryAllowLocalHarness: false` など）を配ると VS Code 内の Claude ハーネスも使えなくなるため、Claude Code CLI から実行する前提を明記した方が安全です |
 | 13 | H12 | 新規 `agents/prompt-auditor.agent.md` | 影響なし | `tools: Read, Grep, Glob` は Copilot の read / search に対応し、読み取り専用がランタイム側で守られます |
 
-## 対策案
+## 対策案と実施状況
 
-優先度の高い順です。この PR で実施したのは「済」の行だけで、残りは判断をいただいてから別 PR で行う提案です。
+8 件すべてをこの PR で実施しました。
 
-| 優先 | 対象 | 対策 | 状態 |
-| :--- | :--- | :--- | :--- |
-| 1 | #1 X1 | 取り込んだ `commands/code-review.md` は無改変のまま、明示呼び出し専用のスキル（`skills/code-review/SKILL.md`、`disable-model-invocation: true`）を入口として追加し、手順本体はコマンドファイルを参照させる。Claude Code では従来どおりコマンドを使う。先に Copilot ハーネスで現状のコマンドが呼べるかを実機確認し、呼べるなら見送る | 提案 |
-| 2 | #3 CLAUDE.md 前提 | 利用者向けには「プロジェクトのルールは `AGENTS.md` に置く」ことを推奨する（Copilot ハーネスと Claude Code の両方が読む。Claude Code は `CLAUDE.md` が無いときに `AGENTS.md` を読む）。取り込んだファイルは無改変方針のため、使い方ガイドに注意書きを追加 | 済（ガイドに追記） |
-| 3 | #3 X1 の誤報 | 1 のスキル入口に「`CLAUDE.md` が無ければ `AGENTS.md`・`.github/copilot-instructions.md`・`.github/instructions/` を規約ファイルとして扱う」という前置きを入れ、取り込んだ本体を変えずに穴を塞ぐ | 提案 |
-| 4 | #2 APM | `sync-apm` で `commands/` を `.apm/prompts/*.prompt.md` ではなくスキル形式でも出力するか、APM の `copilot` 配信からプロンプトを外す | 提案 |
-| 5 | #7 ハーネス保守スキル | `update-harness` の Layer B / C と `retrospective-harness` の配置ルールを、ハーネスごとの出力先（Claude: `.claude/settings.json`・`CLAUDE.md`／Copilot: `.github/hooks/*.json`・`AGENTS.md`・`.github/instructions/`）に書き分け、フックの書式差は `prompt-audit` の H9 を参照させる。両方に同じフックを置いて二重に動かないよう注意書きを入れる | 提案 |
-| 6 | #4 model 指定 | 実機で Copilot ハーネスが `sonnet` などをどう扱うか確認する。エラーになる場合は、`sync-apm` で Copilot 向けコピーから `model` を外す（取り込み元のファイルは無改変のまま） | 提案（要実機確認） |
-| 7 | #12 X2 | 使い方ガイドに「Copilot の管理設定がある組織では VS Code 内の Claude ハーネスが無効になることがあるため、X2 は Claude Code CLI で実行する」と追記 | 済（ガイドに追記） |
-| 8 | 全体 | 月次レビュー（`registry-monthly-review`）の確認先に VS Code の移行ガイドと Copilot CLI プラグインリファレンスを加え、Local ハーネス削除（2027 年 2 月）と Agent Plugins 1.0 への移行時期を追う | 提案 |
+| 優先 | 対象 | 実施した対策 |
+| :--- | :--- | :--- |
+| 1 | #1 X1 | 明示呼び出し専用のスキル [`skills/pr-review`](../skills/pr-review/SKILL.md)（`disable-model-invocation: true`）を X1 の入口として追加。手順本体は取り込んだ `commands/code-review.md` の無改変コピー（`references/code-review.md`、`scripts/sync-copilot.py` が同期し CI で一致を確認）を参照します。Claude Code では従来どおりコマンドを使います。`registry.yml` では X1 の `components` に入れ、枠の中身は 1 つのままです |
+| 2 | #3 CLAUDE.md 前提 | 使い方ガイドに「プロジェクトのルールは `AGENTS.md` に置く」推奨を追記 |
+| 3 | #3 X1 の誤報 | `pr-review` の前置きで、`CLAUDE.md` に加えて `AGENTS.md`・`.github/copilot-instructions.md`・該当する `.github/instructions/*.instructions.md` を規約として扱い、どれも無いときは「規約は確認していない」と明記するようにしました |
+| 4 | #2 APM | `sync-apm`（sh / ps1）がコマンドを `.apm/prompts/*.prompt.md` に出力するのをやめ、既存の `.apm/prompts/` を削除。各コマンドのスキル（`pr-review`、`retrospective-harness`、`update-harness`）が `.apm/skills/` に出ます。`apm.yml` から `prompts` を削除 |
+| 5 | #7 ハーネス保守スキル | `update-harness` に [references/harness-targets.md](../skills/update-harness/references/harness-targets.md)（Claude Code と Copilot の出力先・書式の対応表）を追加し、Layer B / C とフックの確認手順を書き分け。`retrospective-harness` の配置ルール・例・参考資料も同表を参照するように変更 |
+| 6 | #4 model 指定 | Copilot は `.github/plugin/plugin.json` を `.claude-plugin/plugin.json` より先に読むため、`scripts/sync-copilot.py` で Copilot 専用マニフェストを生成。コマンドを含めず、`model: sonnet` などを外したエージェントのコピー（`.github/plugin/agents/`）を指します。取り込み元は無改変のまま、変更内容は THIRD_PARTY_NOTICES.md に記載。Copilot CLI 1.0.121 で Copilot 専用マニフェストが読まれ 14 スキルが入ることを確認（エージェントの実行確認は認証が必要なため未実施） |
+| 7 | #12 X2 | 使い方ガイドに、Copilot の管理設定がある組織では Claude Code CLI から実行するよう追記 |
+| 8 | 全体 | `registry.yml` の `upstream_sources` に `microsoft/vscode-docs`（Copilot ハーネス関連の 6 ページ、`role: client-reference`）を追加し、`check-upstream.py` の月次レポートに差分が出るようにしました。`registry-monthly-review` の手順 5 に、その差分と Copilot のリファレンスを確認し、関連文書と `sync-copilot.py` を更新する手順を追加 |
+
+あわせて、`security-audit.yml` の監視パスから旧形式の `chatmodes/**` を外し、`.github/plugin/**` を加えました（#11）。
+
+### 残る制約
+
+- APM の `.apm/skills/*.skill.md` は `SKILL.md` 1 ファイルだけを写すため、`references/` を持つスキル（`pr-review`、`prompt-audit`、`retrospective-harness` など）は APM 経由だと参照先が欠けます。プラグイン経由（Claude Code・Copilot CLI）では問題ありません。
+- Copilot ハーネスでのエージェントの実行と、VS Code の Copilot ハーネスでのスキル呼び出しは、認証が必要なため実機で確かめていません。
 
 ## 再監査の手順
 

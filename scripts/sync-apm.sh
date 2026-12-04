@@ -56,8 +56,19 @@ echo "1. Processing Agents..."
 sync_files "agents" ".apm/agents" ".agent"
 
 echo ""
-echo "2. Processing Commands / Prompts..."
-sync_files "commands" ".apm/prompts" ".prompt"
+echo "2. Commands / Prompts..."
+# Commands are not exported as *.prompt.md: the VS Code Copilot harness does not
+# load prompt files. Every command has a skill entry that is exported in step 6
+# (X1 /code-review -> skills/pr-review; the harness commands -> their skills).
+if [ -d ".apm/prompts" ]; then
+    if [ "$VERIFY_ONLY" -eq 1 ]; then
+        echo "⚠️ [Stale] .apm/prompts should not exist (commands are exported as skills)"
+        HAS_ERRORS=1
+    else
+        rm -rf ".apm/prompts"
+        echo "  [Removed] .apm/prompts"
+    fi
+fi
 
 echo ""
 echo "3. Processing Instructions..."

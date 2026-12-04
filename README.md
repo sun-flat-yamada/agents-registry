@@ -135,6 +135,7 @@ Archived items are kept as-is but are no longer distributed.
 | Command | File | Description |
 | :--- | :--- | :--- |
 | `/code-review` | [`commands/code-review.md`](commands/code-review.md) | X1 slot. Reviews a pull request with parallel agents and keeps only findings that an independent agent confirms (Anthropic official). |
+| `/pr-review` (skill) | [`skills/pr-review/SKILL.md`](skills/pr-review/SKILL.md) | X1 slot entry for GitHub Copilot, which does not load commands: the same procedure, with AGENTS.md and Copilot instruction files treated as project rules. |
 | `/retrospective-harness` | [`commands/retrospective-harness.md`](commands/retrospective-harness.md) | Harness self-diagnosis and Harness Improvement Plan (HIP) formulation. |
 | `/update-harness` | [`commands/update-harness.md`](commands/update-harness.md) | Automated harness updates based on the Improvement Plan (HIP). |
 

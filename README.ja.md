@@ -135,6 +135,7 @@ powershell -ExecutionPolicy Bypass -File ./scripts/sync-apm.ps1
 | コマンド | ファイル | 説明 |
 | :--- | :--- | :--- |
 | `/code-review` | [`commands/code-review.md`](commands/code-review.md) | X1 枠。PR を複数エージェントで並列レビューし、別エージェントが裏取りできた指摘だけを出します（Anthropic 公式）。 |
+| `/pr-review`（スキル） | [`skills/pr-review/SKILL.md`](skills/pr-review/SKILL.md) | コマンドを読まない GitHub Copilot 向けの X1 の入口。同じ手順で、AGENTS.md や Copilot の指示ファイルも規約として扱います。 |
 | `/retrospective-harness` | [`commands/retrospective-harness.md`](commands/retrospective-harness.md) | ハーネスの自己診断と Harness Improvement Plan (HIP) の策定。 |
 | `/update-harness` | [`commands/update-harness.md`](commands/update-harness.md) | HIP に基づくハーネスの自動更新。 |
 

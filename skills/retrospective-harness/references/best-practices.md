@@ -6,7 +6,7 @@ This document synthesizes core guidelines and architectural patterns gathered fr
 
 ## 1. Anthropic Official Standards (`anthropics/claude-plugins-official`)
 - **Deterministic vs. Probabilistic Separation**:
-  - Never rely on markdown prompts (`CLAUDE.md`) to guarantee security or deterministic formatting. Use `hooks/hooks.json` (`PreToolUse`, `PostToolUse`) to physically intercept and enforce critical guardrails.
+  - Never rely on markdown prompts (`CLAUDE.md`) to guarantee security or deterministic formatting. Use hooks (Claude Code `PreToolUse` / `PostToolUse`; GitHub Copilot `preToolUse` / `postToolUse` in `.github/hooks/*.json`) to physically intercept and enforce critical guardrails.
 - **Plugin Manifest Rigor**:
   - Manifests (`.claude-plugin/plugin.json`) must strictly declare schema versions, relative paths, and exports without leaking machine-specific paths.
   - Paths inside `.mcp.json` should leverage `${CLAUDE_PLUGIN_ROOT}` for portable resolution.
@@ -43,8 +43,9 @@ This document synthesizes core guidelines and architectural patterns gathered fr
 ## 4. Microsoft APM & Multi-Harness Standards (`microsoft/apm`)
 - **Single Source of Truth, Multi-Target Deployment**:
   - Maintain the master configuration in standardized files, then map and compile to client-specific harnesses:
-    - Claude Code: `.claude/` / `CLAUDE.md` / `hooks/`
-    - GitHub Copilot: `.github/copilot-instructions.md`
+    - Claude Code: `.claude/` / `CLAUDE.md` / hooks in `.claude/settings.json`
+    - GitHub Copilot (CLI, app, VS Code Copilot harness): `AGENTS.md` or `.github/copilot-instructions.md` / `.github/instructions/` / `.github/skills/` / `.github/agents/` / `.github/hooks/*.json` (no prompt files, no `CLAUDE.md`)
+    - Per-layer destinations and format differences: `update-harness` `references/harness-targets.md`
     - Cursor: `.cursor/rules/` or `.cursorrules`
     - Google Gemini / Antigravity: `skills/*/SKILL.md`
 - **Policy Enforcement**:
