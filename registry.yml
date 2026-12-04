@@ -233,6 +233,14 @@ registry_tooling:
   - agents/update-harness-agent.agent.md
   - commands/retrospective-harness.md
   - commands/update-harness.md
+  # Portable counterpart of Claude Code's /doctor prompt-audit (/checkup
+  # prompt-audit, 2.1.283) and /claude-api prompt-audit (2.1.221, improved
+  # 2.1.335), for GitHub Copilot and other harnesses, plus a Local -> Copilot
+  # harness checklist. In-house: the Claude Code originals ship inside the
+  # client and are not redistributable, so only the approach is taken.
+  # In Claude Code itself, the built-in commands are preferred.
+  - skills/prompt-audit
+  - agents/prompt-auditor.agent.md
 
 # Retired assets are kept in archive/ (not distributed).
 archive:

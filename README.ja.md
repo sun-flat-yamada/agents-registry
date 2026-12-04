@@ -120,6 +120,7 @@ powershell -ExecutionPolicy Bypass -File ./scripts/sync-apm.ps1
 - [`retrospective-harness`](skills/retrospective-harness/SKILL.md) / [`retrospective-harness-agent`](agents/retrospective-harness-agent.agent.md): エージェント実行履歴の自己診断と Harness Improvement Plan (HIP) の策定。
 - [`update-harness`](skills/update-harness/SKILL.md) / [`update-harness-agent`](agents/update-harness-agent.agent.md): 承認済み HIP のアトミックな適用と検証。
 - [`meta-skill-manager`](skills/meta-skill-manager/SKILL.md): Agent Skills の作成・更新・監査。
+- [`prompt-audit`](skills/prompt-audit/SKILL.md) / [`prompt-auditor`](agents/prompt-auditor.agent.md): Claude Code の `/doctor prompt-audit`・`/claude-api prompt-audit` を GitHub Copilot などでも使えるようにしたもの。古いモデル向けの書き方、古くなったパスやコマンド、食い違う指示ファイルを見つけ、VS Code の Local ハーネスから Copilot ハーネスへの移行で壊れる箇所も確認します（[このリポジトリの監査結果](docs/copilot-harness-audit.md)）。
 
 ### 📦 退避済み
 - [`archive/non-dev/`](archive/non-dev/README.md): 個人・業務・専門ドメイン向け（会計、投資、料理、個人 Wiki/ワークスペースなど）。

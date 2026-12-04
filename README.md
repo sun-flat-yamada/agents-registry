@@ -120,6 +120,7 @@ The phases hand off through traceable IDs: requirements `REQ-n` / acceptance cri
 - [`retrospective-harness`](skills/retrospective-harness/SKILL.md) / [`retrospective-harness-agent`](agents/retrospective-harness-agent.agent.md): Self-diagnosis of agent execution history and Harness Improvement Plan (HIP) formulation.
 - [`update-harness`](skills/update-harness/SKILL.md) / [`update-harness-agent`](agents/update-harness-agent.agent.md): Atomic, verified application of an approved HIP.
 - [`meta-skill-manager`](skills/meta-skill-manager/SKILL.md): Creating, updating and auditing Agent Skills.
+- [`prompt-audit`](skills/prompt-audit/SKILL.md) / [`prompt-auditor`](agents/prompt-auditor.agent.md): Portable counterpart of Claude Code's `/doctor prompt-audit` and `/claude-api prompt-audit` for GitHub Copilot and other harnesses: finds prompt text written for older models, stale paths and contradicting instruction files, and checks what breaks when VS Code moves from the Local to the Copilot harness ([audit of this repository](docs/copilot-harness-audit.md)).
 
 ### 📦 Archived
 - [`archive/non-dev/`](archive/non-dev/README.md): personal, office and domain agents/skills (accounting, investing, cooking, personal wiki/workspace, etc.).

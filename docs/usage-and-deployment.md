@@ -51,7 +51,12 @@ Copilot CLI はプラグインをキャッシュから読み込むため、マ�
 | V1〜V8 のスキル (`skills/`) | ✅ | ✅ | Agent Skills Standard の `SKILL.md`。CI で Copilot CLI への読み込みを確認しています |
 | エージェント (`agents/*.agent.md`) | ✅ | ✅ | Copilot CLI がエージェントとして読むのは `NAME.agent.md` 形式のため、この名前にそろえています。`model: sonnet` など Claude 固有の指定は、Copilot CLI では効かない場合があります |
 | X1 `/code-review` (`commands/`) | ✅ | ⚠️ 読み込みは可 | 手順の中で Claude のモデル名（haiku / sonnet / opus）と `gh` CLI を使います。Copilot CLI では同じ手順を既定のモデルで実行します |
-| X2 `claude-security` | ✅ | ❌ | Claude Code のワークフロー機能を使う公式プラグインです。Copilot CLI では Claude Code で実行してください |
+| X2 `claude-security` | ✅ | ❌ | Claude Code のワークフロー機能を使う公式プラグインです。Copilot CLI では Claude Code で実行してください。Copilot の管理設定（enterprise-managed settings）がある組織では VS Code 内の Claude ハーネスが無効になることがあるため、Claude Code CLI から実行してください |
+| `prompt-audit` スキル / `prompt-auditor` エージェント | ✅ | ✅ | Claude Code の `/doctor prompt-audit`・`/claude-api prompt-audit` に相当する監査を、どのハーネスでも使えるようにしたもの。Claude Code 2.1.283 以降では組み込みのコマンドを優先してください |
+
+### プロジェクトのルールは AGENTS.md に
+
+取り込んだエージェント（`code-architect`、`code-simplifier`、`pr-test-analyzer`）と X1 `/code-review` は、プロジェクトのルールを `CLAUDE.md` から読む前提で書かれています。VS Code の Copilot ハーネスと Copilot CLI は `CLAUDE.md` を読まないため、Copilot でも使うプロジェクトでは、ルールを `AGENTS.md` に置くことをおすすめします（Claude Code も `CLAUDE.md` が無いときは `AGENTS.md` を読みます）。Copilot で X1 を使う場合、`CLAUDE.md` が無いと規約の確認は行われません。詳しくは [Copilot ハーネス移行の影響監査](copilot-harness-audit.md) を参照してください。
 
 ### エージェントファイルの命名
 
