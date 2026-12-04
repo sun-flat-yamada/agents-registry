@@ -103,9 +103,9 @@ graph TD
 - **具体化された制約**:
   - **【制約3】最小作用・レイヤー決定格子則（Layer Escalation Lattice）**:
     摩擦シグネチャの性質に応じて、介入先レイヤーを一意に決定する全単射的ルールを適用する：
-    1. **構文・終了コード・アクセス権・フォーマット**: `hooks/hooks.json`（Pre/PostToolUse）または静的スクリプトへのみ配置可能。Instruction へのプロンプト追記は**明示的に禁止**。
+    1. **構文・終了コード・アクセス権・フォーマット**: 対象クライアントのフック（Claude Code は `.claude/settings.json` の PreToolUse/PostToolUse、GitHub Copilot は `.github/hooks/*.json` の preToolUse/postToolUse）または静的スクリプトへのみ配置可能。Instruction へのプロンプト追記は**明示的に禁止**。
     2. **複数ツールの定型的順序・オーケストレーション**: `skills/*/SKILL.md` へのみ集約。
-    3. **ドメインの設計判断・仕様のトレードオフ**: `instructions/` または `CLAUDE.md` へのみ記述。
+    3. **ドメインの設計判断・仕様のトレードオフ**: `AGENTS.md`・`CLAUDE.md`・`.github/instructions/` などの指示ファイルへのみ記述（Copilot は `CLAUDE.md` を読まないため、両方に配るときは `AGENTS.md`）。
 
 ---
 

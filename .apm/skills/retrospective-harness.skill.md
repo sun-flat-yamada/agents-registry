@@ -8,7 +8,7 @@ description: Audits past agent execution trajectories and harness static integri
 This skill operationalizes the **Retrospective Harness Optimization (RHO)** paradigm, continuous self-improvement patterns (e.g. `/evolve`), and **rigorous idempotency engineering**.
 
 ## Core Purpose
-An AI agent's effectiveness is constrained by its **Harness** — system instructions (`CLAUDE.md`, `.cursorrules`), lifecycle hooks (`hooks/hooks.json`), skills (`skills/*/SKILL.md`), and tool configs (`.mcp.json`).
+An AI agent's effectiveness is constrained by its **Harness** — system instructions (`AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`), lifecycle hooks (Claude Code `.claude/settings.json`, Copilot `.github/hooks/*.json`), skills (`SKILL.md`), and tool configs (`.mcp.json`). Each client reads its own locations and formats; see `update-harness` [references/harness-targets.md](../update-harness/references/harness-targets.md).
 
 When agents encounter failures or friction, naive approaches apply ad-hoc prompt edits ("reverse engineering from the answer"), causing rule bloat, contradiction, and non-deterministic oscillation. This skill eliminates those pathologies by:
 1. **Executing deterministic extractors** (static linters and canonical trajectory parsers) to eliminate probabilistic guesswork.
@@ -51,7 +51,7 @@ When translating extracted friction signatures into improvement items, **never r
 ### Axiom 2: Layer Escalation Lattice (Principle of Least Action)
 Harness control layers form a strict precedence lattice:
 $$\text{Hook (Physical Enforcement)} \succ \text{Skill (Procedural Orchestration)} \succ \text{Context (Domain Data)} \succ \text{Instruction (Probabilistic Guideline)}$$
-- **Mechanical failures** (syntax, non-zero exits, format, lint, permissions): **MUST** be placed in `hooks/hooks.json` or deterministic scripts. Patching these via instructions is **STRICTLY PROHIBITED**.
+- **Mechanical failures** (syntax, non-zero exits, format, lint, permissions): **MUST** be placed in the served client's hook configuration (Claude Code: `.claude/settings.json`; GitHub Copilot: `.github/hooks/*.json`; see `update-harness` [references/harness-targets.md](../update-harness/references/harness-targets.md)) or deterministic scripts. Patching these via instructions is **STRICTLY PROHIBITED**.
 - **Tool sequences & multi-step operations**: Packaged into `skills/*/SKILL.md`.
 - **Instruction rules**: Reserved exclusively for domain tradeoffs and high-level architectural intentions.
 
@@ -96,7 +96,7 @@ Generate the report at `plans/harness-improvement-plan.md` using this strict sch
 
 ### [P0 - Critical] Item Title
 - **Canonical Signature**: `[SHA256 Hash]` (e.g., `8f3d1b2a9e4c...`)
-- **Target Component**: [e.g., `hooks/hooks.json`, `skills/xyz/SKILL.md`]
+- **Target Component**: [e.g., `.claude/settings.json` hooks, `.github/hooks/guard.json`, `AGENTS.md`, `skills/xyz/SKILL.md`]
 - **Layer Allocation**: [Hook / Skill / Context / Instruction]
   - *Justification*: [Why this is the minimal deterministic layer per the Lattice Rule]
 - **Observed Friction**: [Normalized pattern and frequency]

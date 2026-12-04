@@ -37,7 +37,8 @@
     "./skills/retrospective-harness",
     "./skills/update-harness",
     "./skills/meta-skill-manager",
-    "./skills/prompt-audit"
+    "./skills/prompt-audit",
+    "./skills/pr-review"
   ],
   "agents": [
     "./agents/code-explorer.agent.md",

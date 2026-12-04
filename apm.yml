@@ -25,6 +25,7 @@ primitives:
     - skills/update-harness
     - skills/meta-skill-manager
     - skills/prompt-audit
+    - skills/pr-review
   agents:
     - agents/code-explorer.agent.md
     - agents/code-architect.agent.md
@@ -34,10 +35,10 @@ primitives:
     - agents/retrospective-harness-agent.agent.md
     - agents/update-harness-agent.agent.md
     - agents/prompt-auditor.agent.md
-  prompts:
-    - commands/code-review.md
-    - commands/retrospective-harness.md
-    - commands/update-harness.md
+  # Commands are not exported as prompt files (the VS Code Copilot harness does
+  # not load *.prompt.md). Each command has a skill entry above instead:
+  # commands/code-review.md -> skills/pr-review, and the harness commands ->
+  # skills/retrospective-harness and skills/update-harness.
 
 dependencies:
   apm: []

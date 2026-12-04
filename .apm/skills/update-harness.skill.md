@@ -38,12 +38,16 @@ To prevent repository corruption or regression in agent capabilities:
 - Update or create `SKILL.md` or `agent.md` files according to Agent Skills Standard.
 - Validate YAML frontmatter (`name`, `description`).
 
-#### Layer B: Lifecycle Hooks & Security (`hooks/`, `hooks/hooks.json`)
-- Update hook matchers and scripts (`PreToolUse`, `PostToolUse`).
+Each layer's destination depends on the client the repository serves. Use [references/harness-targets.md](references/harness-targets.md) to pick the file for Claude Code, GitHub Copilot, or both.
+
+#### Layer B: Lifecycle Hooks & Security
+- Update hook matchers and scripts in each served client's own format: Claude Code hooks in `.claude/settings.json` (`PreToolUse`, `PostToolUse`), Copilot hooks in `.github/hooks/*.json` (`preToolUse`, `postToolUse`, `"version": 1`).
+- Convert a hook between clients by rewriting its script's input and output, not by renaming events, and make sure each client runs it once.
 - Validate JSON schema compliance.
 
-#### Layer C: Instructions & Rule Files (`instructions/`, `CLAUDE.md`, `.cursorrules`)
+#### Layer C: Instructions & Rule Files (`AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, `.github/instructions/`, `.claude/rules/`)
 - Apply surgical edits to instructions without ballooning file sizes.
+- When both Claude Code and Copilot are served, keep shared rules in `AGENTS.md` (Copilot does not read `CLAUDE.md`).
 - Ensure cross-platform path rules are respected.
 
 #### Layer D: Packaging & Multi-Harness Sync (`.claude-plugin/`, `apm.yml`)
@@ -53,7 +57,7 @@ To prevent repository corruption or regression in agent capabilities:
 ### Step 4: Verification Suite
 Run the automated verification suite:
 1. **Syntax Check**: All modified JSON and YAML files parse without syntax errors.
-2. **Hook Dry-Run**: Execute `./hooks/pre-commit.ps1` or relevant validation hooks.
+2. **Hook Dry-Run**: Pipe a sample event into each changed hook script and check its output and exit code; for Copilot hooks, keep the configuration staged as `*.json.disabled` until this passes.
 3. **APM Consistency**: Execute `powershell -File ./scripts/sync-apm.ps1 -VerifyOnly`.
 
 ### Step 5: Post-Update Audit Report

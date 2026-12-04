@@ -1,0 +1,52 @@
+{
+  "name": "agent-registry-bundle",
+  "version": "1.3.0",
+  "description": "Curated software-development Agent & Skills Registry: one best agent/skill per V-model phase slot. Works in Claude Code and GitHub Copilot CLI.",
+  "author": {
+    "name": "sun_flat"
+  },
+  "keywords": [
+    "claude-plugin",
+    "apm",
+    "agent-skills",
+    "harness-engineering",
+    "retrospective-harness",
+    "self-improvement",
+    "prompt-audit",
+    "v-model",
+    "software-development",
+    "code-review",
+    "requirements",
+    "architecture",
+    "tdd",
+    "integration-test",
+    "system-test",
+    "acceptance-test"
+  ],
+  "skills": [
+    "./skills/requirements-definition",
+    "./skills/architecture-design",
+    "./skills/detailed-design",
+    "./skills/implementation-loop",
+    "./skills/unit-test-tdd",
+    "./skills/integration-test",
+    "./skills/system-test",
+    "./skills/acceptance-test",
+    "./skills/webapp-testing",
+    "./skills/retrospective-harness",
+    "./skills/update-harness",
+    "./skills/meta-skill-manager",
+    "./skills/prompt-audit",
+    "./skills/pr-review"
+  ],
+  "agents": [
+    "./.github/plugin/agents/code-explorer.agent.md",
+    "./.github/plugin/agents/code-architect.agent.md",
+    "./.github/plugin/agents/type-design-analyzer.agent.md",
+    "./.github/plugin/agents/code-simplifier.agent.md",
+    "./.github/plugin/agents/pr-test-analyzer.agent.md",
+    "./agents/retrospective-harness-agent.agent.md",
+    "./agents/update-harness-agent.agent.md",
+    "./agents/prompt-auditor.agent.md"
+  ]
+}

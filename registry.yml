@@ -172,10 +172,16 @@ slots:
         path: plugins/code-review/commands/code-review.md
         commit: f8c5e7a1dcb71b10cb74586224b5401f3de5db28
         license: Apache-2.0
+      components:
+        - skills/pr-review
       reason: >-
         指摘ごとに別エージェントで裏取りし、確度の高いものだけを出す設計で、
         誤検知が少ない。旧 in-house の code-review（5 観点の並列レビュー）は
-        検証ステップがなく、こちらに置き換えた。
+        検証ステップがなく、こちらに置き換えた。VS Code の Copilot ハーネスは
+        コマンド（プロンプトファイル）を読まないため、同じ手順をスキルとして
+        呼ぶ入口 skills/pr-review を添えた（手順本体は無改変のコピーを参照し、
+        CLAUDE.md の代わりに AGENTS.md などの指示ファイルを規約として扱う）。
+        入口は Claude Code ではコマンド、Copilot ではスキルで、枠の中身は 1 つ。
     candidates:
       - path: anthropics/claude-plugins-official plugins/pr-review-toolkit
         note: 観点は広いが指摘が多くなりやすい。一部エージェント（pr-test-analyzer 等）は他の枠で採用済み
@@ -272,9 +278,28 @@ upstream_sources:
     role: ideas-only
     watch: [agents/, skills/, commands/, rules/]
     reviewed_commit: 432485ba6b92c14fb357276a98957f348bcff9ee
+  # VS Code's own docs for the Copilot harness (the Local harness is removed in
+  # February 2027). Read for format changes that affect how the plugin's skills,
+  # agents, instructions and hooks load in Copilot; see
+  # docs/copilot-harness-audit.md and skills/prompt-audit/references/copilot-harness.md.
+  - repo: microsoft/vscode-docs
+    role: client-reference
+    watch:
+      - docs/agents/run/move-to-copilot.md
+      - docs/agents/run/agent-harnesses.md
+      - docs/agent-customization/migrate-customizations.md
+      - docs/agents/reference/custom-instructions-reference.md
+      - docs/agents/reference/custom-agent-file-reference.md
+      - docs/agents/reference/agent-skills-reference.md
+    reviewed_commit: 9635b8f8536b8d2b0dd83dab88f4073c55eab653
 
 vendored:
   - local: commands/code-review.md
+    repo: anthropics/claude-plugins-official
+    path: plugins/code-review/commands/code-review.md
+    commit: f8c5e7a1dcb71b10cb74586224b5401f3de5db28
+  # Same file, copied by scripts/sync-copilot.py so skills/pr-review is self-contained.
+  - local: skills/pr-review/references/code-review.md
     repo: anthropics/claude-plugins-official
     path: plugins/code-review/commands/code-review.md
     commit: f8c5e7a1dcb71b10cb74586224b5401f3de5db28

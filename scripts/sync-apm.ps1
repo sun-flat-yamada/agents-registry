@@ -59,8 +59,19 @@ function Sync-DirectoryStructure {
 Write-Host "`n1. Processing Agents..." -ForegroundColor Yellow
 Sync-DirectoryStructure -SourceDir "agents" -TargetDir ".apm\agents" -FileFilter "*.md" -TargetExtension ".agent.md"
 
-Write-Host "`n2. Processing Commands / Prompts..." -ForegroundColor Yellow
-Sync-DirectoryStructure -SourceDir "commands" -TargetDir ".apm\prompts" -FileFilter "*.md" -TargetExtension ".prompt.md"
+Write-Host "`n2. Commands / Prompts..." -ForegroundColor Yellow
+# Commands are not exported as *.prompt.md: the VS Code Copilot harness does not
+# load prompt files. Every command has a skill entry that is exported in step 6
+# (X1 /code-review -> skills/pr-review; the harness commands -> their skills).
+if (Test-Path ".apm\prompts") {
+    if ($VerifyOnly) {
+        Write-Warning "[Stale] .apm/prompts should not exist (commands are exported as skills)"
+        $script:hasErrors = $true
+    } else {
+        Remove-Item -Path ".apm\prompts" -Recurse -Force
+        Write-Host "  [Removed] .apm/prompts" -ForegroundColor DarkGray
+    }
+}
 
 Write-Host "`n3. Processing Instructions..." -ForegroundColor Yellow
 Sync-DirectoryStructure -SourceDir "instructions" -TargetDir ".apm\instructions" -FileFilter "*.md" -TargetExtension ".instructions.md"
