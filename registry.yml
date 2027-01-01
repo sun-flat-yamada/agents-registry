@@ -16,7 +16,7 @@
 # ==============================================================================
 
 version: 1
-last_reviewed: 2026-12-01
+last_reviewed: 2027-01-01
 
 slots:
   # ---------------------------------------------------------------- left side --
@@ -189,7 +189,11 @@ slots:
         note: >-
           Claude Code 本体の組み込み。2.1.328〜2.1.333 で、既定ブランチとの差分全体を
           見る、バグと CLAUDE.md 違反に絞る、指摘を Important / Pre-existing / Nit に
-          分ける、ルートの REVIEW.md に従う、と強化された。Claude Code 専用で
+          分ける、ルートの REVIEW.md に従う、と強化された。2.1.334〜2.1.358 では、
+          スタックしたブランチをまとめて見る --stack、変更のあるフォルダより上の
+          REVIEW.md にも従う、指摘にセキュリティ / REVIEW.md のラベルを付ける
+          （Important 区分は廃止）、過去の PR で REVIEW.md の効き目を試す
+          /eval-builder（ベータ）が加わった。Claude Code 専用で
           GitHub Copilot CLI では使えず、本体の更新で振る舞いが変わり固定できないため、
           両方で動く公式 code-review コマンド（vendored）を引き続き採用する
 
@@ -222,8 +226,11 @@ slots:
     candidates:
       - path: anthropics/claude-plugins-official plugins/security-guidance
         note: >-
-          常駐型（Apache-2.0、v2.0.21）。編集時のパターン警告、ターン終了時の LLM 差分
-          レビュー、git commit 時のエージェント型レビューの 3 層。毎回のフックで
+          常駐型（Apache-2.0、v2.0.27）。編集時のパターン警告、ターン終了時の LLM 差分
+          レビュー、git commit 時のエージェント型レビューの 3 層。v2.0.22〜2.0.27 で、
+          commit で追加された行から約 20 種の有効なキーを手元で（モデルなしで）探す
+          検査、耐量子暗号を含む弱い暗号・TLS 設定の警告（約 37 パターン）、秘密を
+          持つファイルや暗号化ファイルをレビューに送らない除外が加わった。毎回のフックで
           API を呼ぶ常時監視で、X2 の入口（必要なときに走らせる深い監査）とは役割が
           違うため候補に留める
 
@@ -265,15 +272,15 @@ upstream_sources:
   - repo: anthropics/claude-plugins-official
     role: primary
     watch: [plugins/]
-    reviewed_commit: 0fbfda5a91f4adc311daca25acc99132f40f0b6e
+    reviewed_commit: c9308d8f85c0dd11919e9c9620743e5246980241
   - repo: anthropics/skills
     role: primary
     watch: [skills/]
-    reviewed_commit: e4bb5d960d87126ff3b3a8af1a104b7db67560ba
+    reviewed_commit: 719bc4d770751e89b8937629f83a2f87bcdef070
   - repo: anthropics/claude-code
     role: primary
     watch: [CHANGELOG.md]
-    reviewed_commit: b3b8f8301ce4e7031c189d95ec774c104c95791b
+    reviewed_commit: 7fcd2e10cd586aede1a7ac1920927d3bb52e178c
   - repo: worldflowai/everything-claude-code
     role: ideas-only
     watch: [agents/, skills/, commands/, rules/]
@@ -291,7 +298,7 @@ upstream_sources:
       - docs/agents/reference/custom-instructions-reference.md
       - docs/agents/reference/custom-agent-file-reference.md
       - docs/agents/reference/agent-skills-reference.md
-    reviewed_commit: 9635b8f8536b8d2b0dd83dab88f4073c55eab653
+    reviewed_commit: 98fd20ed40dfda56a143a4f10fa7f244e70ad07a
 
 vendored:
   - local: commands/code-review.md
